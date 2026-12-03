@@ -3,6 +3,16 @@ const express = require("express");
 const app = express();                           // expressni objecti
 const http = require ("http");
 app.use('/bootstrap', express.static('node_modules/bootstrap/dist'));
+const fs = require("fs");
+
+let user;
+fs.readFile("database/user.json", "utf8", (err, data) => {
+    if (err) {
+        console.log("ERROR:", err);
+    }   else {
+        user = JSON.parse(data)
+    }
+});
 
 // 1. Expressga bohliq bolgan codelar yoziladi
 
@@ -18,14 +28,14 @@ app.use(express.urlencoded({extended: true}));  // traditional request. formdan 
 
  app.set("views", "views");
  app.set("view engine", "ejs")                //folder nomi, ejs shuyerdan oqiydi. ejs = html yasaydi
-
+ 
  let items = [];
 
 // 4 Routing code
     app.post("/create-item", (req, res) => {
-    console.log(req.body);
-    res.json({test: "success"});
-    });
+        console.log(req.body);
+        res.json({test: "success"});
+        });
 
     app.get ("/", function (req, res) {
     res.render("harid", {items: items });
@@ -36,10 +46,15 @@ app.use(express.urlencoded({extended: true}));  // traditional request. formdan 
         items = [];
         res.redirect("/");
     });
-const server = http.createServer(app);
-    let PORT = 3000;
-    server.listen(PORT, function (){
+    const server = http.createServer(app);
+        let PORT = 3000;
+        server.listen(PORT, function (){
         console.log(`The server is running successfully on port: ${PORT}`);
+    });
+
+
+    app.get("/author", (req, res) =>{
+        res.render("author", { user: user });
     });
 
 
