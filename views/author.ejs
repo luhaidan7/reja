@@ -1,1 +1,222 @@
-<div>HEllo worls</div>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" />
+  <script src="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="/main.css">
+</head>
+
+<body>
+  <div class="frame">
+    <div class="main_frame">
+      <div class="left_frame">
+        <div class="left_1">
+          <div class="left_1_1">
+            <img src="images/profile.png" width="156px" height="142px" alt="profile">
+          </div>
+          <div class="left_1_2">
+            <%=user.name%>
+          </div>
+          <div class="left_1_3">
+            <%=user.profession%>
+          </div>
+          <div class="left-icons">
+            <a class="link_href" href="">
+              <div class="icon">
+                <img src="icon/Facebook.svg" alt="facebook">
+              </div>
+            </a>
+            <a class="link_href" href="">
+              <div class="icon">
+                <img src="icon/Instagram.svg" alt="Instagram">
+              </div>
+            </a>
+            <a class="link_href" href="">
+              <div class="icon">
+                <img src="icon/Twitter.svg" alt="Twitter">
+              </div>
+            </a>
+            <a class="link_href" href="">
+              <div class="icon">
+                <img src="icon/Linkeding.svg" alt="Linkeding">
+              </div>
+            </a>
+            <a class="link_href" href="">
+              <div class="icon">
+                <img src="icon/Youtube.svg" alt="Youtube">
+              </div>
+            </a>
+            <a class="link_href" href="">
+              <div class="icon">
+                <img src="icon/Dribbble.svg" alt="Dribbble">
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="marginer"></div>
+        <div class="left_2">
+          <div class="left_2-1">
+            <div class="info">
+              Age:
+            </div>
+            <div class="info-item">
+              <%=user.age%>
+            </div>
+          </div>
+          <div class="left_2-1">
+            <div class="info">
+              Residence:
+            </div>
+            <div class="info-item">
+              <%=user.residence%>
+            </div>
+          </div>
+          <div class="left_2-1">
+            <div class="info">
+              Freelance:
+            </div>
+            <div class="info-item">
+              <%=user.freelance%>
+            </div>
+          </div>
+          <div class="left_2-1">
+            <div class="info">
+              Address:
+            </div>
+            <div class="info-item">
+              <%=user.address%>
+            </div>
+          </div>
+        </div>
+        <div class="marginer"></div>
+        <div class="left_3">
+          <div class="languages">Languages</div>
+          <div class="left_3-1">
+            <div class="language">
+              <%=user.languages[0]%>
+            </div>
+            <div class="language_percentages">
+              <%=user.language_percentages[0]%>
+            </div>
+          </div>
+          <div class="border">
+            <div class="border-fill" style="width: 100%"></div>
+          </div>
+          <div class="left_3-1">
+            <div class="language">
+              <%=user.languages[1]%>
+            </div>
+            <div class="language_percentages">
+              <%=user.language_percentages[1]%>
+            </div>
+          </div>
+          <div class="border">
+            <div class="border-fill" style="width: 80%"></div>
+          </div>
+          <div class="left_3-1">
+            <div class="language">
+              <%=user.languages[2]%>
+            </div>
+            <div class="language_percentages">
+              <%=user.language_percentages[2]%>
+            </div>
+          </div>
+          <div class="border">
+            <div class="border-fill" style="width: 60%"></div>
+          </div>
+        </div>
+        <div class="marginer"></div>
+        <div class="left_4">
+          <div class="skills">Skills</div>
+          <div class="left_4-1">
+            <div class="skill">
+              <%=user.skills[0]%>
+            </div>
+            <div class="skill_percentages">
+              <%=user.skill_percentages[0]%>
+            </div>
+          </div>
+          <div class="border">
+            <div class="border-fill" style="width: 90%">
+            </div>
+          </div>
+          <div class="left_4-1">
+            <div class="skills">
+              <%=user.skills[1]%>
+            </div>
+
+
+
+            
+            <div class="skill_percentages">
+              <%=user.skill_percentages[1]%>
+            </div>
+          </div>
+          <div class="border">
+            <div class="border-fill" style="width: 85%">
+            </div>
+          </div>
+          <div class="left_4-1">
+            <div class="skill">
+              <%=user.skills[2]%>
+            </div>
+            <div class="skill_percentages">
+              <%=user.skill_percentages[2]%>
+            </div>
+          </div>
+
+
+          <div class="border">
+            <div class="border-fill" style="width: 80%">
+            </div>
+          </div>
+          <div class="left_4-1">
+            <div class="skill">
+              <%=user.skills[3]%>
+            </div>
+            <div class="skill_percentages">
+              <%=user.skill_percentages[3]%>
+            </div>
+          </div>
+          <div class="border">
+            <div class="border-fill" style="width: 75%">
+            </div>
+          </div>
+          <div class="left_4-1">
+            <div class="skill">
+              <%=user.skills[4]%>
+            </div>
+            <div class="skill_percentages">
+              <%=user.skill_percentages[4]%>
+            </div>
+          </div>
+
+
+
+          <div class="border">
+            <div class="border-fill" style="width: 85%">
+            </div>
+          </div>
+        </div>
+        <div class="marginer"></div>
+        <div class="left_4"></div>
+        <div class="marginer"></div>
+        <div class="left_5"></div>
+        <div class="marginer"></div>
+      </div>
+      <div class="midd_frame"></div>
+      <div class="right_frame"></div>
+    </div>
+  </div>
+</body>
+
+</html>
