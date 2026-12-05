@@ -12,7 +12,7 @@ body {
     flex-direction: row;
     justify-content: center;
     background: #e5e5e5;
-} 
+}
 
 .main_frame {
     position: relative;
@@ -22,7 +22,7 @@ body {
     flex-direction: row;
     align-items: center;
     margin-top: 2px;
-    background: #f7f6b9;
+    background: #f4f5f7; 
 }
 
 .main_frame .left_frame {
@@ -49,10 +49,10 @@ body {
     width: 108px;
     height: 1315px;
     background-color: white;
-    align-items: center;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
 }
 
 .marginer {
@@ -65,6 +65,7 @@ body {
     border: 1.5px solid #f0f0f6;
 }
 
+/* ===== left_1 (profil) ===== */
 .main_frame .left_frame .left_1 {
     position: relative;
     width: 228px;
@@ -88,7 +89,6 @@ body {
 
 .main_frame .left_1 .left_1_2 {
     font-family: "Inter";
-    font-style: Medium;
     font-size: 18px;
     font-weight: 500;
     line-height: 123.6%;
@@ -102,32 +102,12 @@ body {
     color: #767676;
     margin-top: 6.21px;
     font-family: "Inter";
-    font-style: Regular;
     font-size: 15px;
     font-weight: 400;
     line-height: 24px;
     letter-spacing: 0%;
     text-align: left;
     text-transform: capitalize;
-}
-
-.main frame.left_frame.left_1-3 {
-    position: relative;
-    width: 147.84px;
-    height: 25.65px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-family: sans-serif;
-    font-style: normal;
-    font-weight: normal;
-    font-size: 15px;
-    line-height: 24px;
-    /*ог 160% */
-    text-transform: capitalize;
-    font-feature-settings: 'calt' off, 'kern' off;
-    /* Paragraph Font */
-    color: #767676;
 }
 
 .left-icons {
@@ -152,15 +132,17 @@ body {
     border-radius: 50%;
     filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.25));
     background: #ffb400;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.icon-1 {
-    position: relative;
-    left: 29.17%;
-    right: 27.08%;
-    margin-top: 5.86px;
+.icon img {
+    width: 60%;
+    height: 60%;
 }
 
+/*  left_2  */
 .main_frame .left_frame .left_2 {
     position: relative;
     width: 221px;
@@ -182,7 +164,6 @@ body {
 .left_frame .left_2 .left_2-1 .info {
     background-color: orange;
     font-family: "Inter";
-    font-style: Regular;
     font-size: 15px;
     font-weight: 400;
     line-height: 24px;
@@ -196,74 +177,33 @@ body {
     color: green;
 }
 
+/* ===== left_3, left_4, left_5 (balandlik avtomatik) ===== */
 .main_frame .left_frame .left_3 {
     position: relative;
     width: 220px;
-    height: 153px;
     margin-top: 25px;
     margin-left: 45px;
 }
-
-.left_frame .left_3 .languages {
-    font-family: "Inter";
-    font-style: Medium;
-    font-size: 18px;
-    font-weight: 500;
-    line-height: 123.6%;
-    letter-spacing: 0%;
-    text-align: left;
-    text-transform: capitalize;
-}
-
-.left_frame .left_3 .left_3-1 {
-    margin-top: 10px;
-    color: #767676;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-family: "Inter";
-    font-style: Regular;
-    font-size: 15px;
-    font-weight: 400;
-    line-height: 24px;
-    letter-spacing: 0%;
-    text-align: left;
-    text-transform: capitalize;
-}
-
-.left_frame .left_3 .left_3-1:nth-child(1) {
-    margin-top: 15px;
-}
-
-.left_frame .left_3 .border {
-    margin-top: 10px;
-    width: 100%;
-    height: 6px;
-    background-color: white;
-    border: 1px solid orange;
-    border-radius: 30px;
-    padding: 1px;
-    box-sizing: border-box;
-}
-
-.left_frame .left_3 .border .border-fill {
-    height: 100%;
-    background-color: orange;
-    border-radius: 30px;
-}
-
 
 .main_frame .left_frame .left_4 {
     position: relative;
     width: 220px;
-    height: 252px;
     margin-top: 25px;
     margin-left: 45px;
 }
 
-.left_frame .left_4 .skills {
+.main_frame .left_frame .left_5 {
+    position: relative;
+    width: 186px;
+    margin-top: 25px;
+    margin-left: 45px;
+}
+
+/* Sarlavhalar: Languages, Skills, Extra Skills */
+.left_frame .left_3 .languages,
+.left_frame .left_4 .skills,
+.left_frame .left_5 .extra {
     font-family: "Inter";
-    font-style: Medium;
     font-size: 18px;
     font-weight: 500;
     line-height: 123.6%;
@@ -272,6 +212,8 @@ body {
     text-transform: capitalize;
 }
 
+/* Qatorlar: nom + foiz */
+.left_frame .left_3 .left_3-1,
 .left_frame .left_4 .left_4-1 {
     margin-top: 10px;
     color: #767676;
@@ -279,7 +221,6 @@ body {
     justify-content: space-between;
     align-items: center;
     font-family: "Inter";
-    font-style: Regular;
     font-size: 15px;
     font-weight: 400;
     line-height: 24px;
@@ -288,25 +229,8 @@ body {
     text-transform: capitalize;
 }
 
-.left_4-1 .skill {}
-
-.left_4-1 .skill_percentages {}
-
-.left_4 .border {}
-
-
-.main_frame .left_frame .left_5 {
-    position: relative;
-    width: 186px;
-    height: 148px;
-    margin-top: 25px;
-    margin-left: 45px;
-}
-
-.left_frame .left_4 .left_4-1:nth-child(1) {
-    margin-top: 15px;
-}
-
+/* Progress bar */
+.left_frame .left_3 .border,
 .left_frame .left_4 .border {
     margin-top: 10px;
     width: 100%;
@@ -318,9 +242,248 @@ body {
     box-sizing: border-box;
 }
 
+.left_frame .left_3 .border .border-fill,
 .left_frame .left_4 .border .border-fill {
     height: 100%;
     background-color: orange;
     border-radius: 30px;
+}
 
+/* Extra Skills qatorlari */
+.left_frame .left_5 .left_5-1 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    color: #767676;
+    font-family: "Inter";
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 24px;
+}
+
+.left_frame .left_5 .left_5-1 img {
+    width: 16px;
+    height: 16px;
+}
+
+/* ===== Hero / Banner ===== */
+.midd_frame .midd_1 {
+  position: relative;
+  width: 971px;
+  height: 454.328px;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px;
+  box-sizing: border-box;
+  background-color: white;
+}
+
+.midd_1-deco {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.deco {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+}
+
+.deco-1 { top: 20px; left: 20px; }
+.deco-2 { top: 15px; left: 48%; width: 10px; height: 10px; }
+.deco-3 { top: 40%; right: 30%; }
+.deco-4 { top: 25px; right: 15%; width: 12px; height: 12px; }
+.deco-5 { top: 45%; left: 40%; width: 12px; height: 12px; }
+.deco-6 { bottom: 20px; right: 5%; width: 12px; height: 12px; }
+
+.midd_1-content {
+  position: relative;
+  z-index: 2;
+  max-width: 55%;
+}
+
+.midd_1-title {
+  font-family: sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.3;
+  color: #1c1c1c;
+  margin-bottom: 16px;
+}
+
+.midd_1-text {
+  font-family: sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #767676;
+  margin-bottom: 24px;
+}
+
+.midd_1-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #ffb400;
+  color: #2b2b2b;
+  font-family: sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 12px 22px;
+  border-radius: 4px;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.midd_1-btn-arrow {
+  font-size: 14px;
+}
+
+.midd_1-image {
+  position: relative;
+  z-index: 2;
+  max-width: 40%;
+}
+
+.midd_1-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+
+/* ===== My Services ===== */
+.midd_frame .midd_2 {
+  position: relative;
+  width: 100%;
+  background-color: #f4f5f7;
+  padding: 60px 40px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.midd_2-title {
+  font-family: sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  color: #1c1c1c;
+  margin-bottom: 16px;
+}
+
+.midd_2-text {
+  font-family: sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #767676;
+  max-width: 500px;
+  margin: 0 auto 40px auto;
+}
+
+.midd_2-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  text-align: left;
+}
+
+.service_card {
+  background-color: #ffffff;
+  border-radius: 6px;
+  padding: 28px 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  min-width: 0;
+  box-sizing: border-box;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.service_card-icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 16px;
+}
+
+.service_card-icon img {
+  width: 100%;
+  height: 100%;
+}
+
+.service_card-title {
+  font-family: sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+  color: #1c1c1c;
+  margin-bottom: 6px;
+}
+
+.service_card-sub {
+  font-family: sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  color: #999999;
+}
+
+
+/*  O'ng tarafdegi menu */
+.right_nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav_icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #f0f0f0;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.nav_icon-img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.nav_icon--active {
+  background-color: #ffb400;
+}
+
+
+.nav_icon::before {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 54px;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: #2b2b2b;
+  color: #ffffff;
+  font-family: sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.nav_icon:hover::before,
+.nav_icon--active::before {
+  opacity: 1;
 }

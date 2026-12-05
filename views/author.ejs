@@ -1,12 +1,10 @@
-<!DOCTYPE html>
+/* <!-- <!DOCTYPE html>
 <html lang="en">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfolio</title>
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" />
-  <script src="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -18,10 +16,13 @@
 <body>
   <div class="frame">
     <div class="main_frame">
+
+       Chap ustun 
       <div class="left_frame">
+
         <div class="left_1">
-          <div class="left_1_1">
-            <img src="images/profile.png" width="156px" height="142px" alt="profile">
+          <div class="left_1-1">
+            <img src="/author/images/profile.png" width="156px" height="142px" alt="profile">
           </div>
           <div class="left_1_2">
             <%=user.name%>
@@ -30,193 +31,214 @@
             <%=user.profession%>
           </div>
           <div class="left-icons">
-            <a class="link_href" href="">
+            <a class="link_href" href="#">
               <div class="icon">
-                <img src="icon/Facebook.svg" alt="facebook">
+                <img src="/author/icon/icon1.svg" alt="Facebook">
               </div>
             </a>
-            <a class="link_href" href="">
+            <a class="link_href" href="#">
               <div class="icon">
-                <img src="icon/Instagram.svg" alt="Instagram">
+                <img src="/author/icon/icon2.svg" alt="Instagram">
               </div>
             </a>
-            <a class="link_href" href="">
+            <a class="link_href" href="#">
               <div class="icon">
-                <img src="icon/Twitter.svg" alt="Twitter">
+                <img src="/author/icon/icon3.svg" alt="Twitter">
               </div>
             </a>
-            <a class="link_href" href="">
+            <a class="link_href" href="#">
               <div class="icon">
-                <img src="icon/Linkeding.svg" alt="Linkeding">
+                <img src="/author/icon/icon4.svg" alt="LinkedIn">
               </div>
             </a>
-            <a class="link_href" href="">
+            <a class="link_href" href="#">
               <div class="icon">
-                <img src="icon/Youtube.svg" alt="Youtube">
+                <img src="/author/icon/icon5.svg" alt="Youtube">
               </div>
             </a>
-            <a class="link_href" href="">
+            <a class="link_href" href="#">
               <div class="icon">
-                <img src="icon/Dribbble.svg" alt="Dribbble">
+                <img src="/author/icon/icon6.svg" alt="Dribbble">
               </div>
             </a>
           </div>
         </div>
         <div class="marginer"></div>
+
         <div class="left_2">
           <div class="left_2-1">
-            <div class="info">
-              Age:
-            </div>
-            <div class="info-item">
-              <%=user.age%>
-            </div>
+            <div class="info">Age:</div>
+            <div class="info-item"><%=user.age%></div>
           </div>
           <div class="left_2-1">
-            <div class="info">
-              Residence:
-            </div>
-            <div class="info-item">
-              <%=user.residence%>
-            </div>
+            <div class="info">Residence:</div>
+            <div class="info-item"><%=user.residence%></div>
           </div>
           <div class="left_2-1">
-            <div class="info">
-              Freelance:
-            </div>
-            <div class="info-item">
-              <%=user.freelance%>
-            </div>
+            <div class="info">Freelance:</div>
+            <div class="info-item"><%=user.freelance%></div>
           </div>
           <div class="left_2-1">
-            <div class="info">
-              Address:
-            </div>
-            <div class="info-item">
-              <%=user.address%>
-            </div>
+            <div class="info">Address:</div>
+            <div class="info-item"><%=user.address%></div>
           </div>
         </div>
         <div class="marginer"></div>
+
         <div class="left_3">
           <div class="languages">Languages</div>
-          <div class="left_3-1">
-            <div class="language">
-              <%=user.languages[0]%>
+          <% user.languages.forEach(function(lang) { %>
+            <div class="left_3-1">
+              <div class="language"><%=lang.name%></div>
+              <div class="language_percentages"><%=lang.percent%>%</div>
             </div>
-            <div class="language_percentages">
-              <%=user.language_percentages[0]%>
+            <div class="border">
+              <div class="border-fill" style="width: <%=lang.percent%>%"></div>
             </div>
-          </div>
-          <div class="border">
-            <div class="border-fill" style="width: 100%"></div>
-          </div>
-          <div class="left_3-1">
-            <div class="language">
-              <%=user.languages[1]%>
-            </div>
-            <div class="language_percentages">
-              <%=user.language_percentages[1]%>
-            </div>
-          </div>
-          <div class="border">
-            <div class="border-fill" style="width: 80%"></div>
-          </div>
-          <div class="left_3-1">
-            <div class="language">
-              <%=user.languages[2]%>
-            </div>
-            <div class="language_percentages">
-              <%=user.language_percentages[2]%>
-            </div>
-          </div>
-          <div class="border">
-            <div class="border-fill" style="width: 60%"></div>
-          </div>
+          <% }); %>
         </div>
         <div class="marginer"></div>
+
         <div class="left_4">
           <div class="skills">Skills</div>
-          <div class="left_4-1">
-            <div class="skill">
-              <%=user.skills[0]%>
+          <% user.skills.forEach(function(skill) { %>
+            <div class="left_4-1">
+              <div class="skill"><%=skill.name%></div>
+              <div class="skill_percentages"><%=skill.percent%>%</div>
             </div>
-            <div class="skill_percentages">
-              <%=user.skill_percentages[0]%>
+            <div class="border">
+              <div class="border-fill" style="width: <%=skill.percent%>%"></div>
             </div>
-          </div>
-          <div class="border">
-            <div class="border-fill" style="width: 90%">
-            </div>
-          </div>
-          <div class="left_4-1">
-            <div class="skills">
-              <%=user.skills[1]%>
-            </div>
-
-
-
-            
-            <div class="skill_percentages">
-              <%=user.skill_percentages[1]%>
-            </div>
-          </div>
-          <div class="border">
-            <div class="border-fill" style="width: 85%">
-            </div>
-          </div>
-          <div class="left_4-1">
-            <div class="skill">
-              <%=user.skills[2]%>
-            </div>
-            <div class="skill_percentages">
-              <%=user.skill_percentages[2]%>
-            </div>
-          </div>
-
-
-          <div class="border">
-            <div class="border-fill" style="width: 80%">
-            </div>
-          </div>
-          <div class="left_4-1">
-            <div class="skill">
-              <%=user.skills[3]%>
-            </div>
-            <div class="skill_percentages">
-              <%=user.skill_percentages[3]%>
-            </div>
-          </div>
-          <div class="border">
-            <div class="border-fill" style="width: 75%">
-            </div>
-          </div>
-          <div class="left_4-1">
-            <div class="skill">
-              <%=user.skills[4]%>
-            </div>
-            <div class="skill_percentages">
-              <%=user.skill_percentages[4]%>
-            </div>
-          </div>
-
-
-
-          <div class="border">
-            <div class="border-fill" style="width: 85%">
-            </div>
-          </div>
+          <% }); %>
         </div>
         <div class="marginer"></div>
-        <div class="left_4"></div>
+
+        <div class="left_5">
+          <div class="extra">Extra Skills</div>
+          <% user.extra_skills.forEach(function(item) { %>
+            <div class="left_5-1">
+              <img src="/author/icon/folder.svg" alt="">
+              <span><%=item%></span>
+            </div>
+          <% }); %>
+        </div>
         <div class="marginer"></div>
-        <div class="left_5"></div>
-        <div class="marginer"></div>
+
       </div>
-      <div class="midd_frame"></div>
-      <div class="right_frame"></div>
+
+      <!-- USTUN -->
+
+      <div class="midd_frame">
+      
+        
+        <div class="midd_1">
+      
+      
+          <div class="midd_1-content">
+            <h1 class="midd_1-title"><%=user.work_place%> in <%=user.city%></h1>
+            <p class="midd_1-text"><%=user.about_me%></p>
+            <a href="#" class="midd_1-btn">Hire Me <span class="midd_1-btn-arrow">&#8594;</span></a>
+          </div>
+      
+          <div class="midd_1-image">
+            <img src="/author/images/main-photo.png" alt="">
+          </div>
+        </div>
+      
+        <!-- My Services -->
+        <div class="midd_2">
+          <h2 class="midd_2-title">My Services</h2>
+          <p class="midd_2-text"><%=user.service_desc%></p>
+          <div class="midd_2-grid">
+      
+            <!-- Flower -->
+            <div class="service_card">
+              <div class="service_card-icon">
+                <img src="/author/box_images/coding.svg" alt="">
+              </div>
+              <div class="service_card-title"><%=user.title[0]%></div>
+              <div class="service_card-sub"><%=user.flower_desc.join(', ')%></div>
+            </div>
+      
+            <!-- Seedlings -->
+            <div class="service_card">
+              <div class="service_card-icon">
+                <img src="/author/box_images/game-development.svg" alt="">
+              </div>
+              <div class="service_card-title"><%=user.title[1]%></div>
+              <div class="service_card-sub"><%=user.flower_name.join(', ')%></div>
+            </div>
+      
+            <!-- Gardner -->
+            <div class="service_card">
+              <div class="service_card-icon">
+                <img src="/author/box_images/illustration.svg" alt="">
+              </div>
+              <div class="service_card-title"><%=user.title[2]%></div>
+              <div class="service_card-sub"><%=user.flower_price.join(', ')%></div>
+            </div>
+      
+            <!-- Old 
+            <div class="service_card">
+              <div class="service_card-icon">
+                <img src="/author/box_images/Microphone.svg" alt="">
+              </div>
+              <div class="service_card-title"><%=user.title[3]%></div>
+              <div class="service_card-sub"><%=user.famous_words[0]%></div>
+            </div>
+      
+        
+            <div class="service_card">
+              <div class="service_card-icon">
+                <img src="/author/box_images/Photographer.svg" alt="">
+              </div>
+              <div class="service_card-title"><%=user.title[4]%></div>
+              <div class="service_card-sub"><%=user.famous_name[0]%></div>
+            </div>
+      
+          
+            <div class="service_card">
+              <div class="service_card-title">Advertising</div>
+              <div class="service_card-sub"><%=user.about_me%></div>
+            </div>
+      
+          </div>
+        </div>
+      
+      </div>
+
+      O'NG TARAFDEGI MENU  -->
+      <div class="right_frame">
+        <div class="right_nav">
+      
+          <a href="#" class="nav_icon nav_icon--active" data-tooltip="Home">
+            <img src="/author/menu_icon/home.svg" class="nav_icon-img" alt="Home">
+          </a>
+      
+          <a href="#" class="nav_icon" data-tooltip="Code">
+            <img src="/author/menu_icon/code.svg" class="nav_icon-img" alt="Code">
+          </a>
+      
+          <a href="#" class="nav_icon" data-tooltip="Education">
+            <img src="/author/menu_icon/cv.svg" class="nav_icon-img" alt="Education">
+          </a>
+      
+          <a href="#" class="nav_icon" data-tooltip="Blank">
+            <img src="/author/menu_icon/blank.svg" class="nav_icon-img" alt="Blank">
+          </a>
+      
+          <a href="#" class="nav_icon" data-tooltip="Contact">
+            <img src="/author/menu_icon/contact.svg" class="nav_icon-img" alt="Contact">
+          </a>
+      
+        </div>
+      </div>
+
     </div>
   </div>
+  <div class="service_card-title"><%= user.service_name[0] %></div>
+<div class="service_card-sub"><%= user.service_details[0] %></div>
+
 </body>
 
-</html>
+</html> 
