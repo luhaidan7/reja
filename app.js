@@ -1,5 +1,5 @@
-let user;
 const fs = require("fs");
+let user;
 fs.readFile("database/user.json", "utf8", (err, data) => {
     if (err) {
         console.log("ERROR:", err);
@@ -10,13 +10,12 @@ fs.readFile("database/user.json", "utf8", (err, data) => {
 });
 
 
-
 // 1. Expressga bog'liq bolgan codelar yoziladi
 const express = require("express");
 const app = express();
 
 // MongoDB connect
-// const db =require("./server").db();
+const db =require("./server").db();
 
 app.use(express.static("public"));              //kirib kelayotgan zapros uchun public folder ochiq degani, keyinchalik image va csslar joylanadi
 app.use(express.json());                        // json ni bj ga o`giradi
@@ -36,12 +35,29 @@ app.use(express.urlencoded({extended: true}));  // traditional request. formdan 
 // 4 Routing code
     app.post("/create-item", (req, res) => {
         console.log(req.body);
-        res.json({test: "success"});
+        const new_reja = req.body.item;
+        db.collection("plans").insertOne({new_reja}, (err, data) => {
+           if(err) {
+            console.log(err);
+            res.end("something went wrong");
+           } else {
+            res.end("succesfully added");
+           }
+        });
         });
 
-    app.get ("/", function (req, res) {
-    res.render("reja", {items: items });
+    app.get("/", function (req, res) {
+        console.log("user entered /");
+    db.collection("plans").find().toArray((err, data) => {
+        if (err) {
+            console.log(err);
+            res.end("something went wrong");
+        } else {
+            console.log(data);
+            res.render("reja", { items: data });
+        }
     });
+});
 
 
     app.post("/delete-all", (req, res) =>{

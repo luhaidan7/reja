@@ -1,5 +1,5 @@
         const http = require("http");
-        const app = require("./app");
+        //const app = require("./app");
         const mongodb = require("mongodb");
 
         let db;
@@ -15,6 +15,7 @@
             else{
                 console.log("MongoDB connection succed");
                 module.exports = client;
+                const app = require("./app"); 
                 const server = http.createServer(app);
                 let PORT = 3000;
                 server.listen(PORT, function (){
