@@ -1,5 +1,3 @@
-// MongoDB connect
-
 let user;
 const fs = require("fs");
 fs.readFile("database/user.json", "utf8", (err, data) => {
@@ -8,11 +6,17 @@ fs.readFile("database/user.json", "utf8", (err, data) => {
     }   else {
         user = JSON.parse(data)
     }
+    
 });
+
+
 
 // 1. Expressga bog'liq bolgan codelar yoziladi
 const express = require("express");
 const app = express();
+
+// MongoDB connect
+// const db =require("./server").db();
 
 app.use(express.static("public"));              //kirib kelayotgan zapros uchun public folder ochiq degani, keyinchalik image va csslar joylanadi
 app.use(express.json());                        // json ni bj ga o`giradi
