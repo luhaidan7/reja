@@ -16,6 +16,7 @@ const app = express();
 
 // MongoDB connect
 const db =require("./server").db();
+const mongodb = require("mongodb");
 
 app.use(express.static("public"));              //kirib kelayotgan zapros uchun public folder ochiq degani, keyinchalik image va csslar joylanadi
 app.use(express.json());                        // json ni bj ga o`giradi
@@ -41,6 +42,20 @@ app.use(express.urlencoded({extended: true}));  // traditional request. formdan 
             res.json(data.ops[0]);
         });
         });
+
+
+        app.post("/delete-item", (req, res) => {
+            const id = req.body.id;
+            db.collection("plans").deleteOne({ _id: new mongodb.ObjectId(id) }, function (err, data) {
+            res.json({ state: "success" });
+            });
+            //db.collection("plans").deleteOne({ _id: new mongodb.Object(id)}, function(err, data) {
+                //res.json({ state: "success" });
+            
+            
+        });
+
+
 
     app.get("/", function (req, res) {
         console.log("user entered /");

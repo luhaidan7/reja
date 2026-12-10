@@ -1,6 +1,8 @@
 //const { default: axios } = require("axios");
 //const { response } = require("../../../app");
 
+//const { default: axios } = require("axios");
+
 
 console.log("FrontEnd js ishga tushdi");
 function itemTemplate(item) {
@@ -23,14 +25,32 @@ document.getElementById("create-form").addEventListener("submit", function (e) {
     e.preventDefault();
 
     axios
-    .post("./create-item", {reja: new_reja})
+    //.post("./create-item", {reja: new_reja})
+    .post("/create-item", { item: createField.value })
     .then((response) => {
         document.getElementById("item-list")
-        .insertAdjacentHTML("beforeend", itemTemplate(data));
+        .insertAdjacentHTML("beforeend", itemTemplate(response.data));
         createField.value ="";
         createField.focus();
     })
         .catch((err) => {
-            //console.log("Iltimos qaytadan harakat qiling!");
+            console.log("Iltimos qaytadan harakat qiling!");
         });
+});
+
+document.addEventListener("click", function (e) {
+    console.log(e.target);
+    if (e.target.classList.contains("delete-me")) {
+       if(confirm("Aniq ochirmoqchimisiz?")) {
+        axios
+        .post("/delete-item", {id: e.target.getAttribute("data-id")})
+        .then((response) => {
+          console.log(response.data);
+          e.target.parentElement.parentElement.remove();
+        })
+        .catch((err) => {
+          console.log("Iltimos qaytadan harakat qiling!");
+        });
+       } 
+    }
 });
