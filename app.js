@@ -37,12 +37,8 @@ app.use(express.urlencoded({extended: true}));  // traditional request. formdan 
         console.log(req.body);
         const new_reja = req.body.item;
         db.collection("plans").insertOne({new_reja}, (err, data) => {
-           if(err) {
-            console.log(err);
-            res.end("something went wrong");
-           } else {
-            res.end("succesfully added");
-           }
+           console.log(data.ops);
+            res.json(data.ops[0]);
         });
         });
 
