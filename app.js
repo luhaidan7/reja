@@ -55,6 +55,28 @@ app.use(express.urlencoded({extended: true}));  // traditional request. formdan 
             
         });
 
+        app.post("/edit-item", (req,res) => {
+            const data = req.body;
+            console.log(data);
+            db.collection("plans").findOneAndUpdate(
+                {_id: mongodb.ObjectId(data.id)},
+                {$set: {new_reja: data.new_input}}, 
+                function(err, data){
+                res.json({state: "success"});
+            });
+            //res.end("done");
+        });
+
+        app.post("/delete-all", (req,res)=> {
+            if(req.body.delete_all) {
+                db.collection("plans").deleteMany(function(){
+                    res.json({state: "Hamma rejalar o'chirildi"});
+                })
+            }
+        })
+
+
+
 
 
     app.get("/", function (req, res) {

@@ -38,19 +38,47 @@ document.getElementById("create-form").addEventListener("submit", function (e) {
         });
 });
 
+
 document.addEventListener("click", function (e) {
-    console.log(e.target);
-    if (e.target.classList.contains("delete-me")) {
-       if(confirm("Aniq ochirmoqchimisiz?")) {
-        axios
-        .post("/delete-item", {id: e.target.getAttribute("data-id")})
-        .then((response) => {
-          console.log(response.data);
+  // DELETE
+  if (e.target.classList.contains("delete-me")) {
+    if (confirm("Aniq ochirmoqchimisiz?")) {
+      axios
+        .post("/delete-item", { id: e.target.getAttribute("data-id") })
+        .then(() => {
           e.target.parentElement.parentElement.remove();
         })
-        .catch((err) => {
-          console.log("Iltimos qaytadan harakat qiling!");
-        });
-       } 
+        .catch(() => console.log("Iltimos qaytadan harakat qiling!"));
     }
+  }
+
+  // EDIT
+  if (e.target.classList.contains("edit-me")) {
+    const li = e.target.parentElement.parentElement;
+    const textEl = li.querySelector(".item-text");
+
+    let userInput = prompt("O'zgartirish kiriting", textEl.innerHTML.trim());
+    if (userInput) {
+      axios
+        .post("/edit-item", {
+          id: e.target.getAttribute("data-id"),
+          new_input: userInput,
+        })
+        .then((response) => {
+          textEl.innerHTML = userInput;
+          e.target.parentElement.parentElement.querySelector(
+            ".item-text"
+          ). innerHTML = userInput;
+        })
+        .catch((err) => console.log("Iltimos qaytadan harakat qiling!"));
+    }
+  }
+}); 
+
+
+document.getElementById("clean-all").addEventListener("click", function() {
+  axios.post("/delete-all", {delete_all: true}).then(response => {
+    alert(response.data.state);
+    document.location.reload();
+  });
 });
