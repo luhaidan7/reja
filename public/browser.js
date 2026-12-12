@@ -1,9 +1,3 @@
-//const { default: axios } = require("axios");
-//const { response } = require("../../../app");
-
-//const { default: axios } = require("axios");
-
-
 console.log("FrontEnd js ishga tushdi");
 function itemTemplate(item) {
     return `<li class="list-group-item list-group-item-info d-flex align-items-center justify-content-between">
@@ -21,22 +15,23 @@ function itemTemplate(item) {
 
 let createField = document.getElementById("create-field");
 
-document.getElementById("create-form").addEventListener("submit", function (e) {
+    document.getElementById("create-form")
+    .addEventListener("submit", function (e) {
     e.preventDefault();
 
     axios
-    //.post("./create-item", {reja: new_reja})
-    .post("/create-item", { item: createField.value })
-    .then((response) => {
-        document.getElementById("item-list")
-        .insertAdjacentHTML("beforeend", itemTemplate(response.data));
-        createField.value ="";
-        createField.focus();
+      //.post("./create-item", {reja: new_reja})
+      .post("/create-item", { item: createField.value })
+      .then((response) => {
+          document.getElementById("item-list")
+          .insertAdjacentHTML("beforeend", itemTemplate(response.data));
+          createField.value ="";
+          createField.focus();
     })
         .catch((err) => {
             console.log("Iltimos qaytadan harakat qiling!");
-        });
-});
+    });
+    });
 
 
 document.addEventListener("click", function (e) {

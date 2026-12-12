@@ -16,7 +16,7 @@ function checkContent(str1, str2) {
   const b = str2.split("").sort().join("");
   return a === b;
  }
-console.log(checkContent("mitgroup", "gmtiprou"));    // true
+console.log(checkContent("mitgroup", "gmtiprou"));     // true
 console.log(checkContent("abc", "abd"));               // false
 console.log(checkContent("aab", "abb"));               // false
 

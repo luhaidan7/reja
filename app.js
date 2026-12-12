@@ -23,7 +23,7 @@ app.use(express.json());                        // json ni bj ga o`giradi
 app.use(express.urlencoded({extended: true}));  // traditional request. formdan post qilsak express qabul qiladi agar yozilmasa HTML formdan publish qilinganni qabul qilmaydi
  
 
-// 2 Session code
+// 2 Session code AUTHENFICATION (log in)
 
 
 /* 3 Views code                                 backendda frontend yasaymiz (traditional uslub) terminalga: npm i ejs */
