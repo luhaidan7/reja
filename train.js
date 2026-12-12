@@ -1,3 +1,50 @@
+// TASK D : 
+
+// Shunday function tuzing, u 2ta string parametr ega bolsin, 
+// hamda agar har ikkala string bir hil harflardan iborat bolsa true aks holda false qaytarsin
+
+// MASALAN checkContent("mitgroup", "gmtiprou") return qiladi true;
+
+// @MITASK
+
+
+function checkContent(str1, str2) {
+  if (str1.length !== str2.length) {
+    return false;
+  }
+  const a = str1.split("").sort().join("");
+  const b = str2.split("").sort().join("");
+  return a === b;
+ }
+console.log(checkContent("mitgroup", "gmtiprou"));    // true
+console.log(checkContent("abc", "abd"));               // false
+console.log(checkContent("aab", "abb"));               // false
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // MITASK-C 
 
 // Shunday class tuzing tuzing nomi Shop, va uni constructoriga 3 hil mahsulot pass bolsin, hamda classning 3ta methodi bolsin, biri qoldiq, biri sotish va biri qabul. Har bir method ishga tushgan vaqt ham log qilinsin.
@@ -7,69 +54,54 @@
 
 
 
-class Shop {
-  constructor(non, lagmon, cola) {
-    this.non = non;
-    this.lagmon = lagmon;
-    this.cola = cola;
-  }
+// class Shop {
+//   constructor(non, lagmon, cola) {
+//     this.non = non;
+//     this.lagmon = lagmon;
+//     this.cola = cola;
+//   }
 
-  #vaqt() {
-    const d = new Date();
-    const soat = String(d.getHours()).padStart(2, "0");
-    const min = String(d.getMinutes()).padStart(2, "0");
-    return `${soat}:${min}`;
-  }
+//   #vaqt() {
+//     const d = new Date();
+//     const soat = String(d.getHours()).padStart(2, "0");
+//     const min = String(d.getMinutes()).padStart(2, "0");
+//     return `${soat}:${min}`;
+//   }
 
-  qoldiq() {
-    console.log(
-      `hozir ${this.#vaqt()}da ${this.non}ta non, ${this.lagmon}ta lagmon va ${this.cola}ta cola mavjud!`
-    );
-  }
+//   qoldiq() {
+//     console.log(
+//       `hozir ${this.#vaqt()}da ${this.non}ta non, ${this.lagmon}ta lagmon va ${this.cola}ta cola mavjud!`
+//     );
+//   }
 
-  sotish(nom, miqdor) {
-    if (this[nom] === undefined) {
-      console.log(`${this.#vaqt()}da "${nom}" degan mahsulot yo'q!`);
-      return;
-    }
-    if (this[nom] < miqdor) {
-      console.log(`${this.#vaqt()}da ${nom} yetarli emas! Bor: ${this[nom]}ta, so'ralgan: ${miqdor}ta`);
-      return;
-    }
-    this[nom] -= miqdor;
-    console.log(`${this.#vaqt()}da ${miqdor}ta ${nom} sotildi`);
-  }
+//   sotish(nom, miqdor) {
+//     if (this[nom] === undefined) {
+//       console.log(`${this.#vaqt()}da "${nom}" degan mahsulot yo'q!`);
+//       return;
+//     }
+//     if (this[nom] < miqdor) {
+//       console.log(`${this.#vaqt()}da ${nom} yetarli emas! Bor: ${this[nom]}ta, so'ralgan: ${miqdor}ta`);
+//       return;
+//     }
+//     this[nom] -= miqdor;
+//     console.log(`${this.#vaqt()}da ${miqdor}ta ${nom} sotildi`);
+//   }
 
-  qabul(nom, miqdor) {
-    if (this[nom] === undefined) {
-      console.log(`${this.#vaqt()}da "${nom}" degan mahsulot yo'q!`);
-      return;
-    }
-    this[nom] += miqdor;
-    console.log(`${this.#vaqt()}da ${miqdor}ta ${nom} qabul qilindi`);
-  }
-}
+//   qabul(nom, miqdor) {
+//     if (this[nom] === undefined) {
+//       console.log(`${this.#vaqt()}da "${nom}" degan mahsulot yo'q!`);
+//       return;
+//     }
+//     this[nom] += miqdor;
+//     console.log(`${this.#vaqt()}da ${miqdor}ta ${nom} qabul qilindi`);
+//   }
+// }
 
-const shop = new Shop(4, 5, 2);
-shop.qoldiq();
-shop.sotish("non", 3);
-shop.qabul("cola", 4);
-shop.qoldiq();
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// const shop = new Shop(4, 5, 2);
+// shop.qoldiq();
+// shop.sotish("non", 3);
+// shop.qabul("cola", 4);
+// shop.qoldiq();
 
 
 
