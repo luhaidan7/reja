@@ -1,3 +1,47 @@
+// TASK F:
+
+// Yagona string argumentga ega findDoublers nomli function tuzing
+// Agar stringda bittadan ortiq bir xil harflar ishtirok etgan bo'lsa
+// true yokida false natija qaytarsin.
+
+// MASALAN: findDoublers("hello"); natija true qaytadi. Sababi ikki marotaba takrorlangan 'll' harfi mavjud!
+
+function findDoublers(str) {
+  const seen = new Set();
+
+  for (const char of str) {
+    if (seen.has(char)) return true;
+    seen.add(char);
+  } // for yopildi
+
+  return false;
+}
+
+console.log(findDoublers("hello"));  // true
+console.log(findDoublers("world"));  // false
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // TASK D : 
 
 // Shunday function tuzing, u 2ta string parametr ega bolsin, 
@@ -8,17 +52,17 @@
 // @MITASK
 
 
-function checkContent(str1, str2) {
-  if (str1.length !== str2.length) {
-    return false;
-  }
-  const a = str1.split("").sort().join("");
-  const b = str2.split("").sort().join("");
-  return a === b;
- }
-console.log(checkContent("mitgroup", "gmtiprou"));     // true
-console.log(checkContent("abc", "abd"));               // false
-console.log(checkContent("aab", "abb"));               // false
+// function checkContent(str1, str2) {
+//   if (str1.length !== str2.length) {
+//     return false;
+//   }
+//   const a = str1.split("").sort().join("");
+//   const b = str2.split("").sort().join("");
+//   return a === b;
+//  }
+// console.log(checkContent("mitgroup", "gmtiprou"));     // true
+// console.log(checkContent("abc", "abd"));               // false
+// console.log(checkContent("aab", "abb"));               // false
 
 
 
