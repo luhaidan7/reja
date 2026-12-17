@@ -12,7 +12,7 @@ function findDoublers(str) {
   for (const char of str) {
     if (seen.has(char)) return true;
     seen.add(char);
-  } // for yopildi
+  }
 
   return false;
 }
