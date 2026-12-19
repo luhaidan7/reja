@@ -1,3 +1,61 @@
+// TASK K: 
+
+// Shunday function yozing, u string qabul qilsin va string ichidagi unli harflar sonini qaytarsin.
+// MASALAN: countVowels("string") return 1;
+
+
+function countVowels(matn) {
+  const vowels = "euioa";
+  let count = 0;
+
+  for (const yozuv of matn) {
+    if (vowels.includes(yozuv)){
+      count ++;
+    }
+  }
+  return count;
+}
+console.log(countVowels("Assalomu alaykum"));
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // TASK F:
 
 // Yagona string argumentga ega findDoublers nomli function tuzing
@@ -6,19 +64,19 @@
 
 // MASALAN: findDoublers("hello"); natija true qaytadi. Sababi ikki marotaba takrorlangan 'll' harfi mavjud!
 
-function findDoublers(str) {
-  const seen = new Set();
+// function findDoublers(str) {
+//   const seen = new Set();
 
-  for (const char of str) {
-    if (seen.has(char)) return true;
-    seen.add(char);
-  }
+//   for (const char of str) {
+//     if (seen.has(char)) return true;
+//     seen.add(char);
+//   }
 
-  return false;
-}
+//   return false;
+// }
 
-console.log(findDoublers("hello"));  // true
-console.log(findDoublers("world"));  // false
+// console.log(findDoublers("hello"));  // true
+// console.log(findDoublers("world"));  // false
 
 
 
